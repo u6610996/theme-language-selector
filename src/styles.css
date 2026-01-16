@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+:root {
+  /* สีสำหรับ Light Theme */
+  --light-bg: #f5f5f5;
+  --light-card: #ffffff;
+  --light-text: #333333;
+  --light-text-light: #666666;
+  --light-border: #dddddd;
+  --light-button: #4a90e2;
+  --light-button-hover: #357abd;
+  
+  /* สีสำหรับ Dark Theme */
+  --dark-bg: #1a1a1a;
+  --dark-card: #2d2d2d;
+  --dark-text: #e0e0e0;
+  --dark-text-light: #a0a0a0;
+  --dark-border: #404040;
+  --dark-button: #5b9fd8;
+  --dark-button-hover: #7ab5e0;
+}
+
+/* รีเซ็ต CSS พื้นฐาน */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Kanit', 'Arial', sans-serif;
+  line-height: 1.6;
+}
+
+/*App Container*/
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  transition: background-color 0.3s ease;
+}
+
+/* Light Theme */
+.app.light {
+  background-color: var(--light-bg);
+  color: var(--light-text);
+}
+
+/* Dark Theme */
+.app.dark {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+.app-background {
+  display: none; /* ไม่ใช้พื้นหลังแฟนซี */
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/*Header (ส่วนหัว)*/
+.header {
+  text-align: center;
+  padding: 30px 0;
+  margin-bottom: 40px;
+}
+
+.header-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.app.light .header-title {
+  color: var(--light-button);
+}
+
+.app.dark .header-title {
+  color: var(--dark-button);
+}
+
+.header-decoration {
+  width: 80px;
+  height: 3px;
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+.app.light .header-decoration {
+  background-color: var(--light-button);
+}
+
+.app.dark .header-decoration {
+  background-color: var(--dark-button);
+}
+
+/*Main Content (เนื้อหาหลัก)*/
+.main-content {
+  margin-bottom: 40px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/*Settings Panel (แผงตั้งค่า)*/
+.settings-panel {
+  padding: 30px;
+  border-radius: 10px;
+  border: 2px solid;
+}
+
+.app.light .settings-panel {
+  background-color: var(--light-card);
+  border-color: var(--light-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app.dark .settings-panel {
+  background-color: var(--dark-card);
+  border-color: var(--dark-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.settings-section {
+  margin-bottom: 25px;
+}
+
+.settings-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.settings-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.app.light .settings-label {
+  color: var(--light-text-light);
+}
+
+.app.dark .settings-label {
+  color: var(--dark-text-light);
+}
+
+/* ปุ่ม */
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.theme-button,
+.language-button {
+  flex: 1;
+  padding: 12px 20px;
+  border: 2px solid;
+  border-radius: 8px;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: 'Kanit', 'Arial', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.app.light .theme-button,
+.app.light .language-button {
+  border-color: var(--light-border);
+  color: var(--light-text);
+}
+
+.app.dark .theme-button,
+.app.dark .language-button {
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.theme-button:hover,
+.language-button:hover {
+  transform: translateY(-2px);
+}
+
+/* ปุ่มที่ถูกเลือก */
+.theme-button.active,
+.language-button.active {
+  font-weight: 600;
+}
+
+.app.light .theme-button.active,
+.app.light .language-button.active {
+  background-color: var(--light-button);
+  border-color: var(--light-button);
+  color: white;
+}
+
+.app.dark .theme-button.active,
+.app.dark .language-button.active {
+  background-color: var(--dark-button);
+  border-color: var(--dark-button);
+  color: var(--dark-bg);
+}
+
+.icon,
+.flag {
+  font-size: 1.3rem;
+}
+
+/* ปุ่มรีเซ็ต */
+.reset-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: 2px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Kanit', 'Arial', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.app.light .reset-button {
+  background-color: transparent;
+  border-color: var(--light-border);
+  color: var(--light-text-light);
+}
+
+.app.dark .reset-button {
+  background-color: transparent;
+  border-color: var(--dark-border);
+  color: var(--dark-text-light);
+}
+
+.reset-button:hover {
+  transform: translateY(-2px);
+}
+
+.app.light .reset-button:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.app.dark .reset-button:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.reset-icon {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.reset-button:hover .reset-icon {
+  transform: rotate(180deg);
+}
+
+/* Preview Card (การ์ดแสดงตัวอย่าง)*/
+.preview-card {
+  padding: 30px;
+  border-radius: 10px;
+  border: 2px solid;
+}
+
+.app.light .preview-card {
+  background-color: var(--light-card);
+  border-color: var(--light-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app.dark .preview-card {
+  background-color: var(--dark-card);
+  border-color: var(--dark-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.preview-header {
+  margin-bottom: 20px;
+}
+
+.preview-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.app.light .preview-badge {
+  background-color: var(--light-button);
+  color: white;
+}
+
+.app.dark .preview-badge {
+  background-color: var(--dark-button);
+  color: var(--dark-bg);
+}
+
+.preview-content {
+  /* เนื้อหาภายใน */
+}
+
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid;
+}
+
+.app.light .preview-item {
+  border-color: var(--light-border);
+}
+
+.app.dark .preview-item {
+  border-color: var(--dark-border);
+}
+
+.preview-item:last-of-type {
+  border-bottom: none;
+}
+
+.preview-key {
+  font-weight: 500;
+}
+
+.app.light .preview-key {
+  color: var(--light-text-light);
+}
+
+.app.dark .preview-key {
+  color: var(--dark-text-light);
+}
+
+.preview-value {
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.app.light .preview-value {
+  background-color: var(--light-bg);
+  color: var(--light-button);
+}
+
+.app.dark .preview-value {
+  background-color: var(--dark-bg);
+  color: var(--dark-button);
+}
+
+.preview-divider {
+  height: 1px;
+  margin: 20px 0;
+}
+
+.app.light .preview-divider {
+  background-color: var(--light-border);
+}
+
+.app.dark .preview-divider {
+  background-color: var(--dark-border);
+}
+
+.preview-message {
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.app.light .preview-message {
+  background-color: var(--light-bg);
+  color: var(--light-text);
+  border: 1px solid var(--light-border);
+}
+
+.app.dark .preview-message {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+  border: 1px solid var(--dark-border);
+}
+
+/*Footer (ส่วนท้าย) */
+.app-footer {
+  text-align: center;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+.app.light .app-footer {
+  color: var(--light-text-light);
+}
+
+.app.dark .app-footer {
+  color: var(--dark-text-light);
+}
+
+
+/*Responsive (หน้าจอมือถือ)*/
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 2rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .settings-panel,
+  .preview-card {
+    padding: 20px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+}
